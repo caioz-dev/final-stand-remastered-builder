@@ -278,6 +278,131 @@
       margin-right: 0.75rem;
     }
   
+
+    /* Extra Dragon Ball motifs */
+    .speed-lines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        repeating-linear-gradient(115deg, transparent 0 18px, rgba(255,255,255,0.03) 18px 20px),
+        repeating-linear-gradient(295deg, transparent 0 24px, rgba(255,122,26,0.04) 24px 26px);
+      animation: speedLines 3s linear infinite;
+      opacity: 0.5;
+    }
+    @keyframes speedLines {
+      0% { background-position: 0 0, 0 0; }
+      100% { background-position: 120px 0, -120px 0; }
+    }
+
+    .lightning {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 40%, rgba(255,255,255,0.9) 0%, rgba(30,200,255,0.4) 20%, transparent 55%);
+      mix-blend-mode: screen;
+    }
+    .lightning.flash {
+      animation: lightningFlash .45s ease-out;
+    }
+    @keyframes lightningFlash {
+      0% { opacity: 0; }
+      15% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    .dragon-balls {
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .dragon-balls span {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 900;
+      color: #3a2400;
+      background: radial-gradient(circle at 30% 30%, #ffd24a, #ff7a1a 60%, #b84a00);
+      box-shadow: 0 0 12px rgba(255,122,26,0.6), inset 0 -2px 4px rgba(0,0,0,0.3);
+      animation: ballFloat 3s ease-in-out infinite;
+    }
+    .dragon-balls span:nth-child(2){ animation-delay: .2s; }
+    .dragon-balls span:nth-child(3){ animation-delay: .4s; }
+    .dragon-balls span:nth-child(4){ animation-delay: .6s; }
+    .dragon-balls span:nth-child(5){ animation-delay: .8s; }
+    .dragon-balls span:nth-child(6){ animation-delay: 1s; }
+    .dragon-balls span:nth-child(7){ animation-delay: 1.2s; }
+    @keyframes ballFloat {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .scouter {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0 auto 1.5rem;
+      max-width: 520px;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid rgba(30,200,255,0.35);
+      border-radius: 10px;
+      background: rgba(10,14,23,0.6);
+      box-shadow: 0 0 18px rgba(30,200,255,0.15);
+    }
+    .scouter-lens {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ff6b6b, #a00000);
+      box-shadow: 0 0 12px rgba(255,68,68,0.6), inset 0 0 6px rgba(0,0,0,0.5);
+      animation: lensPulse 1.4s ease-in-out infinite;
+    }
+    @keyframes lensPulse {
+      0%,100% { transform: scale(1); box-shadow: 0 0 12px rgba(255,68,68,0.6); }
+      50% { transform: scale(1.08); box-shadow: 0 0 20px rgba(255,68,68,0.9); }
+    }
+    .scouter-readout { flex: 1; }
+    .scouter-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--ki-color);
+    }
+    .scouter-bar {
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.08);
+      margin: 0.3rem 0;
+      overflow: hidden;
+    }
+    .scouter-fill {
+      height: 100%;
+      width: 78%;
+      background: linear-gradient(90deg, var(--ki-color), var(--accent));
+      animation: scouterFill 2s ease-in-out infinite alternate;
+    }
+    @keyframes scouterFill {
+      0% { width: 62%; }
+      100% { width: 92%; }
+    }
+    .scouter-value {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      color: var(--gold);
+    }
+
+    .card {
+      border-color: rgba(255,122,26,0.25);
+    }
+
     /* Dragon Ball theme additions */
     body::before, body::after {
       content: "";
@@ -381,11 +506,24 @@
   </style>
 </head>
 <body>
+  <div class="speed-lines" aria-hidden="true"></div>
+  <div class="lightning" id="lightning" aria-hidden="true"></div>
   <div class="container">
     <header>
       <h1>Final Stand: Remastered Builder</h1>
       <p class="subtitle">Calculadora de Status</p>
+      <div class="dragon-balls" aria-hidden="true">
+        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+      </div>
     </header>
+    <div class="scouter" aria-hidden="true">
+      <div class="scouter-lens"></div>
+      <div class="scouter-readout">
+        <span class="scouter-label">POWER LEVEL</span>
+        <div class="scouter-bar"><div class="scouter-fill"></div></div>
+        <span class="scouter-value">9001</span>
+      </div>
+    </div>
 
     <div class="card">
       <p class="card-title">1. Raça</p>
@@ -861,6 +999,7 @@ if (transforms.some(t => t.id === currentValue)) {
 }
 
       stats = roundStats(stats);
+      const _lg = document.getElementById("lightning"); if (_lg){ _lg.classList.remove("flash"); void _lg.offsetWidth; _lg.classList.add("flash"); }
 
       const resultsDiv = document.getElementById('results');
       resultsDiv.innerHTML = '';
