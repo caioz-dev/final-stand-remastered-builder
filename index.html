@@ -672,7 +672,7 @@
       ],
       saiyan: [
         { id: 'ssj', name: 'SSJ', kiDmg: 75, kiResistance: 75, meleeDmg: 75, meleeResistance: 75, speed: 75 },
-        { id: 'ssj_grade2', name: 'SSJ Grade 2', kiDmg: 113, kiResistance: 113, meleeDmg: 113, meleeResistance: 113, speedMult: 1.5 },
+        { id: 'ssj_grade2', name: 'SSJ Grade 2', kiDmg: 113, kiResistance: 113, meleeDmg: 113, meleeResistance: 113, speedSult: 1.5 },
         { id: 'ssj2', name: 'SSJ 2', kiDmg: 150, kiResistance: 150, meleeDmg: 150, meleeResistance: 150, speed: 150 },
         { id: 'ssj3', name: 'SSJ 3', kiDmg: 225, kiResistance: 225, meleeDmg: 225, meleeResistance: 225, speed: 225 },
         { id: 'lssj', name: 'LSSJ', kiDmg: 300, kiResistance: 300, meleeDmg: 300, meleeResistance: 300, speed: 300 },
@@ -833,9 +833,7 @@
     }
 
     function getStatsFromDistribution(race, level) {
-      const total = getTotalPoints(race, level);
-      const sum = STATS.reduce((s, k) => s + (distributedPoints[k] || 0), 0);
-      if (sum !== total || !distributedPoints) return null;
+      if (!distributedPoints) return null;
       return { ...distributedPoints };
     }
 
@@ -999,7 +997,6 @@ if (transforms.some(t => t.id === currentValue)) {
 }
 
       stats = roundStats(stats);
-      const _lg = document.getElementById("lightning"); if (_lg){ _lg.classList.remove("flash"); void _lg.offsetWidth; _lg.classList.add("flash"); }
 
       const resultsDiv = document.getElementById('results');
       resultsDiv.innerHTML = '';
