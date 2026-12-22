@@ -381,8 +381,8 @@
       transformSelect.value = 'none';
     }
 
-    const noteTransforms = ['ssjg', 'orange_namekian'];
-    document.getElementById('transform-note').classList.toggle('hidden', !noteTransforms.includes(transformSelect.value));
+    const showNote = transformSelect.value === 'ssjg' || transformSelect.value === 'orange_namekian';
+    document.getElementById('transform-note').classList.toggle('hidden', !showNote);
 
     const build = computeBuild({
       race,
