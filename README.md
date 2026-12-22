@@ -1,10 +1,14 @@
-# ⚔️ Final Stand: Remastered Builder
+# 🎮 Final Stand: Remastered Builder
 
-Calculadora de builds para o jogo Final Stand: Remastered, desenvolvida por 
-iniciativa própria. Permite montar e simular builds completas com validação 
+Calculadora de builds para o jogo Final Stand: Remastered, desenvolvida por
+iniciativa própria. Permite montar e simular builds completas com validação
 de atributos em tempo real.
 
-## 🚀 Funcionalidades
+## 🌐 Site (produção)
+
+[🚀 Acessar o site](https://final-stand-remastered-builder-781y4l.freebuff.site)
+
+## 📋 Funcionalidades
 
 - Sistema de raças com bônus de atributos distintos
 - Distribuição de pontos com validação em tempo real
@@ -19,10 +23,10 @@ de atributos em tempo real.
 - JavaScript
 - GitHub Actions (CI/CD)
 
-## 🌐 Acesse o projeto
+## 🔗 Acesse o projeto
 
-[👉 Clique aqui para acessar](https://caioz-dev.github.io/final-stand-remastered-builder)
+[🚀 Clique aqui para acessar](https://final-stand-remastered-builder-781y4l.freebuff.site)
 
-## 👨‍💻 Autor
+## 👤 Autor
 
 Caio Vitor — [LinkedIn](https://linkedin.com/in/caio-vitor-dev) · [GitHub](https://github.com/caioz-dev)
