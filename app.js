@@ -24,6 +24,7 @@
       transformCardTitle: '4. Transformação',
       transformLabel: 'Escolha sua transformação',
       transformNone: 'Nenhuma',
+      transformSpecialNote: 'Lembrete: SSJG e Orange Namekian têm um pequeno ganho de status, mas têm uma passiva que dobra todos os atributos de combate e defesa.',
       capsulesCardTitle: '5. Cápsulas',
       capsulesBest: 'Melhores Acessórios + Power Capsule',
       capsulesBurning: 'Cápsula Burning Fighter',
@@ -66,6 +67,7 @@
       transformCardTitle: '4. Transformation',
       transformLabel: 'Choose your transformation',
       transformNone: 'None',
+      transformSpecialNote: 'Reminder: SSJG and Orange Namekian have a small stat gain, but they have a passive that doubles all combat and defense stats.',
       capsulesCardTitle: '5. Capsules',
       capsulesBest: 'Best Accessories + Power Capsule',
       capsulesBurning: 'Burning Fighter Capsule',
@@ -345,6 +347,9 @@
     } else {
       transformSelect.value = 'none';
     }
+
+    const noteTransforms = ['ssjg', 'orange_namekian'];
+    document.getElementById('transform-note').classList.toggle('hidden', !noteTransforms.includes(transformSelect.value));
 
     const build = computeBuild({
       race,
