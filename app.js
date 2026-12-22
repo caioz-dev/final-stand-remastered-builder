@@ -98,6 +98,25 @@
   let distributedPoints = {};
   let lastPointsLevel = 0;
 
+  function revealCard(el) {
+    if (!el || !el.classList.contains('hidden')) return;
+    el.classList.remove('hidden');
+    el.classList.add('card-enter');
+    el.addEventListener('animationend', () => el.classList.remove('card-enter'), { once: true });
+  }
+  function hideCard(el) {
+    if (!el) return;
+    el.classList.add('hidden');
+    el.classList.remove('card-enter');
+  }
+  function flashEl(el) {
+    if (!el) return;
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+    el.addEventListener('animationend', () => el.classList.remove('flash'), { once: true });
+  }
+
   function t(key, params) {
     let s = (I18N[currentLang] && I18N[currentLang][key]) || I18N.pt[key] || key;
     if (params) {
@@ -258,10 +277,10 @@
     const card = document.getElementById('summary-card');
     const race = document.getElementById('race').value;
     if (!race) {
-      card.classList.add('hidden');
+      hideCard(card);
       return;
     }
-    card.classList.remove('hidden');
+    revealCard(card);
 
     const tbody = document.getElementById('summary-body');
     const stages = [
@@ -327,7 +346,8 @@
     const bestAccessories = document.getElementById('bestAccessories')?.checked;
     const burningFighter = document.getElementById('burningFighter')?.checked;
 
-    document.getElementById('subrace-card').classList.toggle('hidden', race !== 'alien');
+    const subraceCard = document.getElementById('subrace-card');
+    if (race === 'alien') revealCard(subraceCard); else hideCard(subraceCard);
     document.getElementById('level-num').value = level;
 
     if (lastPointsLevel !== race + '-' + level) buildPointsUI(race, level);
@@ -344,9 +364,9 @@
     transformSelect.appendChild(noneOption);
 
     if (race === 'alien' && !subrace) {
-      transformCard.classList.add('hidden');
+      hideCard(transformCard);
     } else {
-      transformCard.classList.remove('hidden');
+      revealCard(transformCard);
       for (const tr of transforms) {
         const option = document.createElement('option');
         option.value = tr.id;
@@ -362,7 +382,8 @@
     }
 
     const noteTransforms = ['ssjg', 'orange_namekian'];
-    document.getElementById('transform-note').classList.toggle('hidden', !noteTransforms.includes(transformSelect.value));
+    const noteEl = document.getElementById('transform-note');
+    if (noteTransforms.includes(transformSelect.value)) revealCard(noteEl); else hideCard(noteEl);
 
     const build = computeBuild({
       race,
@@ -377,8 +398,11 @@
     for (const stat of STATS) {
       const el = document.getElementById('final-' + stat);
       if (el) {
-        el.textContent = build.total[stat];
+        const next = String(build.total[stat]);
+        const changed = el.textContent !== next;
+        el.textContent = next;
         el.className = 'stat-value final-value ' + (STAT_CLASSES[stat] || '');
+        if (changed) flashEl(el);
       }
     }
 
