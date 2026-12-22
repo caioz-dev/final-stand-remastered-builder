@@ -96,6 +96,15 @@
       padding: 1rem;
       margin-bottom: 1rem;
       box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      animation: cardIn 0.45s ease-out both;
+    }
+    .card.card-enter {
+      animation: cardIn 0.4s ease-out;
+    }
+    .card.hidden { animation: none; }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .card-title {
@@ -184,6 +193,13 @@
 
     .hidden { display: none !important; }
     .step { transition: opacity 0.3s ease; }
+    .stat-value.flash { animation: valueFlash 0.35s ease-out; }
+    .summary-table td.flash { animation: valueFlash 0.35s ease-out; }
+    @keyframes valueFlash {
+      0% { transform: scale(1); filter: brightness(1); }
+      50% { transform: scale(1.12); filter: brightness(1.6); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
 
     .points-info { font-size: 0.9rem; color: #ff8c00; margin-bottom: 1rem; }
     .points-info strong { color: var(--accent); }
@@ -365,14 +381,18 @@
       pointer-events: none;
       overflow: hidden;
     }
-    .db {
+          .db {
       position: absolute;
       width: 52px; height: 52px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #ffb347 0%, #ff8c00 45%, #cc6600 100%);
       box-shadow: 0 0 16px rgba(255, 140, 0, 0.5), inset -4px -4px 8px rgba(0,0,0,0.35), inset 4px 4px 8px rgba(255,255,255,0.25);
       opacity: 0.85;
-      animation: dbFloat 4s ease-in-out infinite;
+      animation: dbFloat 4s ease-in-out infinite, dbGlow 2.2s ease-in-out infinite;
+    }
+    @keyframes dbGlow {
+      0%, 100% { box-shadow: 0 0 16px rgba(255, 140, 0, 0.5), inset -4px -4px 8px rgba(0,0,0,0.35), inset 4px 4px 8px rgba(255,255,255,0.25); }
+      50% { box-shadow: 0 0 34px rgba(255, 140, 0, 0.9), 0 0 14px rgba(255, 200, 80, 0.45), inset -4px -4px 8px rgba(0,0,0,0.35), inset 4px 4px 8px rgba(255,255,255,0.25); }
     }
     .db .star {
       position: absolute;
@@ -420,4 +440,8 @@
     @media (prefers-reduced-motion: reduce) {
       .db { animation: none; }
       .step { transition: none; }
+      .card { animation: none; }
+      .card.card-enter { animation: none; }
+      .stat-value.flash { animation: none; }
+      .summary-table td.flash { animation: none; }
     }
