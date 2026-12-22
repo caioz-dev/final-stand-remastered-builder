@@ -417,13 +417,13 @@
         capsulesCardTitle: '5. Cápsulas',
         capsulesBest: 'Melhores Acessórios + Power Capsule',
         capsulesBurning: 'Cápsula Burning Fighter',
-        statHealthMax: 'Vida Máxima',
-        statKiMax: 'Ki Máximo',
-        statMeleeDmg: 'Dano Corpo a Corpo',
-        statKiDmg: 'Dano de Ki',
-        statKiResistance: 'Resistência a Ki',
-        statMeleeResistance: 'Resistência Corpo a Corpo',
-        statSpeed: 'Velocidade',
+        stat_healthMax: 'Vida Máxima',
+        stat_kiMax: 'Ki Máximo',
+        stat_meleeDmg: 'Dano Corpo a Corpo',
+        stat_kiDmg: 'Dano de Ki',
+        stat_kiResistance: 'Resistência a Ki',
+        stat_meleeResistance: 'Resistência Corpo a Corpo',
+        stat_speed: 'Velocidade',
       },
       en: {
         subtitle: 'Status Calculator',
@@ -446,13 +446,13 @@
         capsulesCardTitle: '5. Capsules',
         capsulesBest: 'Best Accessories + Power Capsule',
         capsulesBurning: 'Burning Fighter Capsule',
-        statHealthMax: 'Health Max',
-        statKiMax: 'Ki Max',
-        statMeleeDmg: 'Melee Damage',
-        statKiDmg: 'Ki Damage',
-        statKiResistance: 'Ki Resistance',
-        statMeleeResistance: 'Melee Resistance',
-        statSpeed: 'Speed',
+        stat_healthMax: 'Health Max',
+        stat_kiMax: 'Ki Max',
+        stat_meleeDmg: 'Melee Damage',
+        stat_kiDmg: 'Ki Damage',
+        stat_kiResistance: 'Ki Resistance',
+        stat_meleeResistance: 'Melee Resistance',
+        stat_speed: 'Speed',
       }
     };
 
@@ -657,7 +657,7 @@
         const row = document.createElement('div');
         row.className = 'stat-input-row';
         const lbl = document.createElement('label');
-        lbl.textContent = t('stat' + stat.charAt(0).toUpperCase() + stat.slice(1));
+        lbl.textContent = t('stat_' + stat);
         const inp = document.createElement('input');
         inp.type = 'number';
         inp.min = 0;
