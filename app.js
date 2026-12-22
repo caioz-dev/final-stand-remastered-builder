@@ -387,7 +387,7 @@
   });
   document.getElementById('level-num').addEventListener('input', (e) => {
     let v = parseInt(e.target.value, 10) || 1;
-    v = Math.max(1, Math.min(305, v));
+    v = Math.max(1, Math.min(320, v));
     document.getElementById('level').value = v;
     e.target.value = v;
     lastPointsLevel = '';
