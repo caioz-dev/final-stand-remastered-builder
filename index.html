@@ -117,20 +117,20 @@
         <p class="card-title" data-i18n="summaryCardTitle">6. Resumo do cálculo</p>
         <p class="summary-note" data-i18n="summaryNote">A Burning Fighter só vale com uma transformação: ela adiciona 10% do ganho da transformação a cada status.</p>
         <div class="summary-scroll" tabindex="0" role="region" aria-labelledby="summary-caption">
-          <table class="summary-table">
+          <table class="summary-table" role="table">
             <caption id="summary-caption" data-i18n="summaryCaption">Origem de cada status final</caption>
-            <thead>
-              <tr>
-                <th scope="col" data-i18n="summaryStat">Status</th>
-                <th scope="col" data-i18n="summaryRace">Raça</th>
-                <th scope="col" data-i18n="summaryPoints">Pontos</th>
-                <th scope="col" data-i18n="summaryAccessories">Acessórios</th>
-                <th scope="col" data-i18n="summaryTransform">Transformação</th>
-                <th scope="col" data-i18n="summaryBurning">Burning Fighter</th>
-                <th scope="col" data-i18n="summaryTotal">Total</th>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader" data-i18n="summaryStat">Status</th>
+                <th scope="col" role="columnheader" data-i18n="summaryRace">Raça</th>
+                <th scope="col" role="columnheader" data-i18n="summaryPoints">Pontos</th>
+                <th scope="col" role="columnheader" data-i18n="summaryAccessories">Acessórios</th>
+                <th scope="col" role="columnheader" data-i18n="summaryTransform">Transformação</th>
+                <th scope="col" role="columnheader" data-i18n="summaryBurning">Burning Fighter</th>
+                <th scope="col" role="columnheader" data-i18n="summaryTotal">Total</th>
               </tr>
             </thead>
-            <tbody id="summary-body"></tbody>
+            <tbody id="summary-body" role="rowgroup"></tbody>
           </table>
         </div>
         <p class="summary-rounding" data-i18n="summaryRounding">O total final é arredondado para baixo.</p>
