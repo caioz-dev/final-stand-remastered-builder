@@ -382,8 +382,7 @@
     }
 
     const noteTransforms = ['ssjg', 'orange_namekian'];
-    const noteEl = document.getElementById('transform-note');
-    if (noteTransforms.includes(transformSelect.value)) revealCard(noteEl); else hideCard(noteEl);
+    document.getElementById('transform-note').classList.toggle('hidden', !noteTransforms.includes(transformSelect.value));
 
     const build = computeBuild({
       race,
