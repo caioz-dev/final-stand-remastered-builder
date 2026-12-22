@@ -278,14 +278,23 @@
       'final-transform',
       'final-burning'
     ];
+    const labels = [
+      t('summaryRace'),
+      t('summaryPoints'),
+      t('summaryAccessories'),
+      t('summaryTransform'),
+      t('summaryBurning')
+    ];
 
     tbody.innerHTML = '';
     for (const stat of STATS) {
       const cls = STAT_CLASSES[stat] || '';
       const tr = document.createElement('tr');
+      tr.setAttribute('role', 'row');
 
       const th = document.createElement('th');
       th.scope = 'row';
+      th.setAttribute('role', 'rowheader');
       th.textContent = t('stat_' + stat);
       tr.appendChild(th);
 
@@ -293,6 +302,8 @@
         const td = document.createElement('td');
         td.className = cls;
         td.id = cells[i] + '-' + stat;
+        td.setAttribute('role', 'cell');
+        td.dataset.label = labels[i];
         td.textContent = formatValue(stages[i][stat]);
         tr.appendChild(td);
       }
@@ -300,6 +311,8 @@
       const totalTd = document.createElement('td');
       totalTd.className = ('total ' + cls).trim();
       totalTd.id = 'summary-total-' + stat;
+      totalTd.setAttribute('role', 'cell');
+      totalTd.dataset.label = t('summaryTotal');
       totalTd.textContent = String(build.total[stat]);
       tr.appendChild(totalTd);
 
