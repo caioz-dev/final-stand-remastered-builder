@@ -304,7 +304,6 @@
 </head>
 <body>
   <div class="dragon-balls-bg">
-    </div>
     <div class="db db1"><div class="star" style="transform: translate(-50%, -50%);"></div></div>
     <div class="db db2"><div class="star" style="transform: translate(-50%, -50%) rotate(0deg) translateY(-14px) rotate(0deg);"></div><div class="star" style="transform: translate(-50%, -50%) rotate(180deg) translateY(-14px) rotate(-180deg);"></div></div>
     <div class="db db3"><div class="star" style="transform: translate(-50%, -50%) rotate(-90deg) translateY(-14px) rotate(90deg);"></div><div class="star" style="transform: translate(-50%, -50%) rotate(30deg) translateY(-14px) rotate(-30deg);"></div><div class="star" style="transform: translate(-50%, -50%) rotate(150deg) translateY(-14px) rotate(-150deg);"></div></div>
@@ -383,12 +382,12 @@
         <p class="card-title" data-i18n="capsulesCardTitle">5. Cápsulas</p>
         <label>
           <input type="checkbox" id="bestAccessories">
-          Melhores Acessórios + Power Capsule
+          <span data-i18n="capsulesBest">Melhores Acessórios + Power Capsule</span>
         </label>
         <br><br>
         <label>
           <input type="checkbox" id="burningFighter">
-          Burning Fighter Capsule
+          <span data-i18n="capsulesBurning">Burning Fighter Capsule</span>
         </label>
       </div>
     </div>
@@ -396,16 +395,6 @@
 
   <script>
     const STATS = ['healthMax', 'kiMax', 'meleeDmg', 'kiDmg', 'kiResistance', 'meleeResistance', 'speed'];
-    const STAT_LABELS = {
-      healthMax: 'Health Max',
-      kiMax: 'Ki Max',
-      meleeDmg: 'Melee Damage',
-      kiDmg: 'Ki Damage',
-      kiResistance: 'Ki Resistance',
-      meleeResistance: 'Melee Resistance',
-      speed: 'Speed'
-    };
-
     const I18N = {
       pt: {
         subtitle: 'Calculadora de Status',
@@ -426,6 +415,15 @@
         transformLabel: 'Escolha sua transformação',
         transformNone: 'Nenhuma',
         capsulesCardTitle: '5. Cápsulas',
+        capsulesBest: 'Melhores Acessórios + Power Capsule',
+        capsulesBurning: 'Cápsula Burning Fighter',
+        statHealthMax: 'Vida Máxima',
+        statKiMax: 'Ki Máximo',
+        statMeleeDmg: 'Dano Corpo a Corpo',
+        statKiDmg: 'Dano de Ki',
+        statKiResistance: 'Resistência a Ki',
+        statMeleeResistance: 'Resistência Corpo a Corpo',
+        statSpeed: 'Velocidade',
       },
       en: {
         subtitle: 'Status Calculator',
@@ -446,6 +444,15 @@
         transformLabel: 'Choose your transformation',
         transformNone: 'None',
         capsulesCardTitle: '5. Capsules',
+        capsulesBest: 'Best Accessories + Power Capsule',
+        capsulesBurning: 'Burning Fighter Capsule',
+        statHealthMax: 'Health Max',
+        statKiMax: 'Ki Max',
+        statMeleeDmg: 'Melee Damage',
+        statKiDmg: 'Ki Damage',
+        statKiResistance: 'Ki Resistance',
+        statMeleeResistance: 'Melee Resistance',
+        statSpeed: 'Speed',
       }
     };
 
@@ -650,7 +657,7 @@
         const row = document.createElement('div');
         row.className = 'stat-input-row';
         const lbl = document.createElement('label');
-        lbl.textContent = STAT_LABELS[stat];
+        lbl.textContent = t('stat' + stat.charAt(0).toUpperCase() + stat.slice(1));
         const inp = document.createElement('input');
         inp.type = 'number';
         inp.min = 0;
