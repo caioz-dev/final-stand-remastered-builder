@@ -4,306 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Final Stand: Remastered Builder</title>
+  <meta name="description" content="Calculadora de status do Final Stand: Remastered. Escolha raça, level, pontos, transformação e cápsulas e veja seus status finais.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Final Stand: Remastered Builder">
+  <meta property="og:description" content="Calculadora de status do Final Stand: Remastered: raça, level, pontos, transformação e cápsulas.">
+  <meta property="og:url" content="https://final-stand-remastered-builder-781y4l.freebuff.site/">
+  <meta property="og:image" content="https://final-stand-remastered-builder-781y4l.freebuff.site/og-image.jpg">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="420">
+  <meta property="og:image:alt" content="Sete Esferas do Dragão brilhando em uma aura de energia verde">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Final Stand: Remastered Builder">
+  <meta name="twitter:description" content="Calculadora de status do Final Stand: Remastered: raça, level, pontos, transformação e cápsulas.">
+  <meta name="twitter:image" content="https://final-stand-remastered-builder-781y4l.freebuff.site/og-image.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff8c00'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23ffa500'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffb347'/%3E%3Cpolygon points='16,9 17.5,13 21.5,13 18.5,15.5 19.5,19.5 16,17 12.5,19.5 13.5,15.5 10.5,13 14.5,13' fill='%23cc0000'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23fff' fill-opacity='.4'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-dark: #060b08;
-      --bg-card: #0a1410;
-      --accent: #00e676;
-      --accent-glow: rgba(0, 230, 118, 0.45);
-      --ki-color: #00e5ff;
-      --melee-color: #ff6b35;
-      --gold: #ffd700;
-      --text: #e6ffe6;
-      --text-dim: #8fbf9f;
-      --db-orange: #ff8c00;
-      --plus-color: #ff8c00;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background: var(--bg-dark);
-      color: var(--text);
-      min-height: 100vh;
-      background-image:
-        radial-gradient(circle at 20% 10%, rgba(0,230,118,0.08) 0%, transparent 40%),
-        radial-gradient(circle at 80% 90%, rgba(0,230,118,0.06) 0%, transparent 45%),
-        linear-gradient(180deg, #060b08 0%, #0a1410 100%);
-    }
-
-    .stats-window {
-      position: relative;
-      z-index: 2;
-      max-width: 560px;
-      margin: 0 auto 2rem;
-      background: var(--bg-card);
-      border: 2px solid var(--accent);
-      border-radius: 14px;
-      box-shadow: 0 0 24px var(--accent-glow), inset 0 0 12px rgba(0,230,118,0.05);
-      overflow: hidden;
-    }
-
-    .stats-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: linear-gradient(135deg, #0d2a1a 0%, #06140c 100%);
-      border-bottom: 2px solid var(--accent);
-      padding: 0.6rem 0.9rem;
-    }
-    .stats-header .title {
-      font-family: 'Russo One', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 900;
-      color: #ff3b3b;
-      text-shadow: 0 0 8px rgba(255,59,59,0.6);
-      letter-spacing: 0.15em;
-    }
-    .lang-btn {
-      font-family: 'Russo One', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 0.3rem 0.7rem;
-      background: rgba(0, 230, 118, 0.15);
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .lang-btn:hover { background: rgba(0, 230, 118, 0.35); }
-    .container {
-      padding: 1.2rem 1.2rem 1.5rem;
-    }
-
-    header { text-align: center; margin-bottom: 1.5rem; }
-
-    h1 {
-      font-family: 'Russo One', sans-serif;
-      font-size: 1.3rem;
-      font-weight: 900;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent);
-      text-shadow: 0 0 16px var(--accent-glow);
-    }
-
-    .subtitle {
-      font-size: 0.8rem;
-      color: var(--text-dim);
-      margin-top: 0.3rem;
-      letter-spacing: 0.2em;
-    }
-
-    .card {
-      background: rgba(0,0,0,0.35);
-      border: 1px solid rgba(0,230,118,0.35);
-      border-radius: 10px;
-      padding: 1rem;
-      margin-bottom: 1rem;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
-    }
-
-    .card-title {
-      font-family: 'Russo One', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      color: var(--accent);
-      margin-bottom: 0.7rem;
-      text-transform: uppercase;
-    }
-
-    label {
-      display: block;
-      font-size: 0.9rem;
-      color: #ff8c00;
-      margin-bottom: 0.4rem;
-    }
-
-    select {
-      width: 100%;
-      padding: 0.75rem 0.9rem;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text);
-      background: #06100a;
-      border: 1px solid rgba(0,230,118,0.4);
-      border-radius: 8px;
-      cursor: pointer;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    select:hover, select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 12px var(--accent-glow);
-      outline: none;
-    }
-
-    input[type="number"] {
-      width: 100%;
-      padding: 0.75rem 0.9rem;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text);
-      background: #06100a;
-      border: 1px solid rgba(0,230,118,0.4);
-      border-radius: 8px;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    input[type="number"]:hover, input[type="number"]:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 12px var(--accent-glow);
-      outline: none;
-    }
-
-    .level-range { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.5rem; }
-    .level-range input { flex: 1; }
-    .level-value {
-      font-family: 'Russo One', sans-serif;
-      font-size: 1.1rem;
-      color: var(--accent);
-      min-width: 3ch;
-    }
-
-    .results { display: none; margin-top: 1.5rem; }
-    .results.visible { display: block; }
-
-    .stat-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.55rem 0.4rem;
-      border-bottom: 1px solid rgba(0,230,118,0.12);
-      font-size: 0.95rem;
-    }
-    .stat-row:last-child { border-bottom: none; }
-    .stat-name { color: #ff8c00; }
-    .stat-value {
-      font-family: 'Russo One', sans-serif;
-      font-weight: 700;
-      color: var(--accent);
-    }
-    .stat-value.ki { color: var(--ki-color); }
-    .stat-value.melee { color: var(--melee-color); }
-
-    .hidden { display: none !important; }
-    .step { transition: opacity 0.3s ease; }
-
-    .points-info { font-size: 0.9rem; color: #ff8c00; margin-bottom: 1rem; }
-    .points-info strong { color: var(--accent); }
-
-    .points-remaining {
-      font-family: 'Russo One', sans-serif;
-      font-size: 0.85rem;
-      margin-bottom: 1rem;
-      padding: 0.5rem;
-      border-radius: 6px;
-      background: rgba(255, 59, 59, 0.12);
-      color: #ff3b3b;
-      text-align: center;
-      border: 1px solid rgba(255, 59, 59, 0.4);
-    }
-    .points-remaining.warning {
-      background: rgba(255, 68, 68, 0.15);
-      color: #ff6b6b;
-      border-color: rgba(255,68,68,0.4);
-    }
-
-    .stat-input-row {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      margin-bottom: 0.6rem;
-      background: rgba(0,230,118,0.04);
-      border: 1px solid rgba(0,230,118,0.15);
-      border-radius: 8px;
-      padding: 0.4rem 0.5rem;
-    }
-    .stat-input-row label { flex: 1; margin-bottom: 0; font-size: 0.9rem; color: #ff8c00; }
-    .stat-input-row input {
-      width: 3.5rem;
-      text-align: center;
-      padding: 0.4rem;
-      background: #06100a;
-      border: 1px solid rgba(0,230,118,0.4);
-      border-radius: 6px;
-      color: var(--text);
-    }
-    .stat-input-row .btn {
-      width: 2rem; height: 2rem;
-      padding: 0;
-      font-size: 1.2rem;
-      font-weight: 700;
-      background: rgba(255, 59, 59, 0.15);
-      border: 1px solid #ff3b3b;
-      color: #ff3b3b;
-      border-radius: 6px;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-      transition: background 0.2s;
-    }
-    .stat-input-row .btn:hover { background: rgba(255, 59, 59, 0.4); }
-    .stat-input-row .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-
-    .points-breakdown {
-      font-size: 0.8rem;
-      color: var(--text-dim);
-      margin-bottom: 1rem;
-      line-height: 1.5;
-    }
-    .points-breakdown span { display: inline-block; margin-right: 0.75rem; }
-
-    input[type="checkbox"] { accent-color: var(--accent); margin-right: 0.5rem; }
-
-    .dragon-balls-bg {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .db {
-      position: absolute;
-      width: 52px; height: 52px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #ffb347 0%, #ff8c00 45%, #cc6600 100%);
-      box-shadow: 0 0 16px rgba(255, 140, 0, 0.5), inset -4px -4px 8px rgba(0,0,0,0.35), inset 4px 4px 8px rgba(255,255,255,0.25);
-      opacity: 0.85;
-      animation: dbFloat 4s ease-in-out infinite;
-    }
-    .db .star {
-      position: absolute;
-      top: 50%; left: 50%;
-      width: 10px; height: 10px;
-      transform: translate(-50%, -50%);
-      background: #cc0000;
-      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-    }
-    @keyframes dbFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-12px); }
-    }
-    .db.db1 { top: 4%; left: 2%; animation-delay: 0s; }
-    .db.db2 { top: 4%; right: 2%; animation-delay: 0.5s; }
-    .db.db3 { top: 38%; left: 1%; animation-delay: 1s; }
-    .db.db4 { top: 38%; right: 1%; animation-delay: 1.5s; }
-    .db.db5 { bottom: 4%; left: 2%; animation-delay: 2s; }
-    .db.db6 { bottom: 4%; right: 2%; animation-delay: 2.5s; }
-    .db.db7 { bottom: 38%; left: 1%; animation-delay: 3s; }
-
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="dragon-balls-bg">
+  <div class="dragon-balls-bg" aria-hidden="true">
     <div class="db db1"><div class="star" style="transform: translate(-50%, -50%);"></div></div>
     <div class="db db2"><div class="star" style="transform: translate(-50%, -50%) rotate(0deg) translateY(-14px) rotate(0deg);"></div><div class="star" style="transform: translate(-50%, -50%) rotate(180deg) translateY(-14px) rotate(-180deg);"></div></div>
     <div class="db db3"><div class="star" style="transform: translate(-50%, -50%) rotate(-90deg) translateY(-14px) rotate(90deg);"></div><div class="star" style="transform: translate(-50%, -50%) rotate(30deg) translateY(-14px) rotate(-30deg);"></div><div class="star" style="transform: translate(-50%, -50%) rotate(150deg) translateY(-14px) rotate(-150deg);"></div></div>
@@ -315,9 +37,9 @@
   <div class="stats-window">
     <div class="stats-header">
       <span class="title">Stats</span>
-      <button id="langToggle" class="lang-btn" onclick="toggleLang()">EN</button>
+      <button id="langToggle" type="button" class="lang-btn">EN</button>
     </div>
-    <div class="container">
+    <main class="container">
       <header>
         <h1>Final Stand: Remastered Builder</h1>
         <p class="subtitle" data-i18n="subtitle">Calculadora de Status</p>
@@ -358,14 +80,14 @@
         <label for="level">Level (1 - 305)</label>
         <div class="level-range">
           <input type="range" id="level" min="1" max="305" value="1">
-          <input type="number" id="level-num" min="1" max="305" value="1" style="width: 4.5rem;">
+          <input type="number" id="level-num" min="1" max="305" value="1" style="width: 4.5rem;" aria-label="Level (1 - 305)">
         </div>
       </div>
 
       <div class="card step" id="points-card">
         <p class="card-title" data-i18n="pointsCardTitle">3. Distribua seus pontos</p>
         <p class="points-info" data-i18n="pointsInfo">Todos os status começam em <strong>0</strong>. No level 1 você tem <strong>2 pontos extras</strong> (level + 1). Escolha onde colocar cada ponto:</p>
-        <div class="points-remaining" id="points-remaining">Pontos restantes: 2</div>
+        <div class="points-remaining" id="points-remaining" aria-live="polite">Pontos restantes: 2</div>
         <div class="points-breakdown" id="points-breakdown"></div>
         <div id="points-distribution"></div>
       </div>
@@ -373,564 +95,49 @@
       <div class="card step hidden" id="transform-card">
         <p class="card-title" data-i18n="transformCardTitle">4. Transformação</p>
         <label for="transform" data-i18n="transformLabel">Escolha sua transformação</label>
-        <select id="transform" onchange="update()">
+        <select id="transform">
           <option value="none" data-i18n="transformNone">Nenhuma</option>
         </select>
       </div>
 
       <div class="card">
         <p class="card-title" data-i18n="capsulesCardTitle">5. Cápsulas</p>
-        <label>
+        <label class="capsule-option">
           <input type="checkbox" id="bestAccessories">
           <span data-i18n="capsulesBest">Melhores Acessórios + Power Capsule</span>
         </label>
-        <br><br>
-        <label>
+        <label class="capsule-option">
           <input type="checkbox" id="burningFighter">
-          <span data-i18n="capsulesBurning">Burning Fighter Capsule</span>
+          <span data-i18n="capsulesBurning">Cápsula Burning Fighter</span>
         </label>
       </div>
-    </div>
+
+      <div class="card hidden" id="summary-card">
+        <p class="card-title" data-i18n="summaryCardTitle">6. Resumo do cálculo</p>
+        <p class="summary-note" data-i18n="summaryNote">A Burning Fighter só vale com uma transformação: ela adiciona 10% do ganho da transformação a cada status.</p>
+        <div class="summary-scroll" tabindex="0" role="region" aria-labelledby="summary-caption">
+          <table class="summary-table">
+            <caption id="summary-caption" data-i18n="summaryCaption">Origem de cada status final</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="summaryStat">Status</th>
+                <th scope="col" data-i18n="summaryRace">Raça</th>
+                <th scope="col" data-i18n="summaryPoints">Pontos</th>
+                <th scope="col" data-i18n="summaryAccessories">Acessórios</th>
+                <th scope="col" data-i18n="summaryTransform">Transformação</th>
+                <th scope="col" data-i18n="summaryBurning">Burning Fighter</th>
+                <th scope="col" data-i18n="summaryTotal">Total</th>
+              </tr>
+            </thead>
+            <tbody id="summary-body"></tbody>
+          </table>
+        </div>
+        <p class="summary-rounding" data-i18n="summaryRounding">O total final é arredondado para baixo.</p>
+      </div>
+    </main>
   </div>
 
-  <script>
-    const STATS = ['healthMax', 'kiMax', 'meleeDmg', 'kiDmg', 'kiResistance', 'meleeResistance', 'speed'];
-    const I18N = {
-      pt: {
-        subtitle: 'Calculadora de Status',
-        card1Title: '1. Raça',
-        raceLabel: 'Escolha sua raça',
-        selectDefault: '-- Selecione --',
-        subraceCardTitle: '1.1 Subraça (Alien)',
-        subraceLabel: 'Escolha a subraça alien',
-        levelCardTitle: '2. Level',
-        pointsCardTitle: '3. Distribua seus pontos',
-        pointsInfo: 'Todos os status começam em <strong>0</strong>. No level 1 você tem <strong>2 pontos extras</strong> (level + 1). Escolha onde colocar cada ponto:',
-        pointsRemaining: 'Pontos restantes: {n}',
-        pointsOrigin: 'Origem dos pontos:',
-        basePoints: 'Base (level + 1): {n}',
-        bonus35: 'Bônus Level 35 (Namekian): +20',
-        bonus100: 'Bônus Level 100 (Namekian): +20',
-        transformCardTitle: '4. Transformação',
-        transformLabel: 'Escolha sua transformação',
-        transformNone: 'Nenhuma',
-        capsulesCardTitle: '5. Cápsulas',
-        capsulesBest: 'Melhores Acessórios + Power Capsule',
-        capsulesBurning: 'Cápsula Burning Fighter',
-        stat_healthMax: 'Vida Máxima',
-        stat_kiMax: 'Ki Máximo',
-        stat_meleeDmg: 'Dano Corpo a Corpo',
-        stat_kiDmg: 'Dano de Ki',
-        stat_kiResistance: 'Resistência a Ki',
-        stat_meleeResistance: 'Resistência Corpo a Corpo',
-        stat_speed: 'Velocidade',
-      },
-      en: {
-        subtitle: 'Status Calculator',
-        card1Title: '1. Race',
-        raceLabel: 'Choose your race',
-        selectDefault: '-- Select --',
-        subraceCardTitle: '1.1 Subrace (Alien)',
-        subraceLabel: 'Choose the alien subrace',
-        levelCardTitle: '2. Level',
-        pointsCardTitle: '3. Distribute your points',
-        pointsInfo: 'All stats start at <strong>0</strong>. At level 1 you have <strong>2 extra points</strong> (level + 1). Choose where to place each point:',
-        pointsRemaining: 'Points remaining: {n}',
-        pointsOrigin: 'Points origin:',
-        basePoints: 'Base (level + 1): {n}',
-        bonus35: 'Level 35 Bonus (Namekian): +20',
-        bonus100: 'Level 100 Bonus (Namekian): +20',
-        transformCardTitle: '4. Transformation',
-        transformLabel: 'Choose your transformation',
-        transformNone: 'None',
-        capsulesCardTitle: '5. Capsules',
-        capsulesBest: 'Best Accessories + Power Capsule',
-        capsulesBurning: 'Burning Fighter Capsule',
-        stat_healthMax: 'Health Max',
-        stat_kiMax: 'Ki Max',
-        stat_meleeDmg: 'Melee Damage',
-        stat_kiDmg: 'Ki Damage',
-        stat_kiResistance: 'Ki Resistance',
-        stat_meleeResistance: 'Melee Resistance',
-        stat_speed: 'Speed',
-      }
-    };
-
-    let currentLang = localStorage.getItem('lang') || 'pt';
-
-    function t(key, params) {
-      let s = (I18N[currentLang] && I18N[currentLang][key]) || I18N.pt[key] || key;
-      if (params) {
-        for (const k in params) s = s.replace('{' + k + '}', params[k]);
-      }
-      return s;
-    }
-
-    function applyLanguage() {
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        const val = t(key);
-        if (el.tagName === 'OPTION') {
-          el.textContent = val;
-        } else if (val.includes('<')) {
-          el.innerHTML = val;
-        } else {
-          el.textContent = val;
-        }
-      });
-      const btn = document.getElementById('langToggle');
-      if (btn) btn.textContent = currentLang === 'pt' ? 'EN' : 'PT';
-      update();
-    }
-
-    function toggleLang() {
-      currentLang = currentLang === 'pt' ? 'en' : 'pt';
-      localStorage.setItem('lang', currentLang);
-      lastPointsLevel = '';
-      applyLanguage();
-    }
-
-    const RACE_BONUS = {
-      acrosian: { every: 2, stats: 'all' },
-      namekian: { every: 2, stats: 'all' },
-      android: { every: 1, stats: 'all' },
-      human: { every: 2, stats: 'all' },
-      jiren: { every: 2, stats: 'all' },
-      majin: { every: 2, stats: 'all' },
-      saiyan: { every: 3, stats: 'all' },
-      tuffle: { every: 2, stats: 'all' },
-      alien: {
-        appule: { perLevel: { meleeDmg: 0.75, meleeResistance: 0.25 }, every: 2 },
-        beerus: { perLevel: { kiDmg: 0.75, kiResistance: 0.25 }, every: 2 },
-        burter: { perLevel: { speed: 0.75, meleeDmg: 0.25 }, every: 2 },
-        dodoria: { perLevel: { meleeResistance: 0.75, kiResistance: 0.75, meleeDmg: 0.25, kiDmg: 0.25 }, every: 2 },
-        pikon: { perLevel: { kiMax: 0.75, speed: 0.25 }, every: 2 },
-        worm: { base: 5, perLevel: {}, every: 0 }
-      }
-    };
-
-    const TRANSFORMS = {
-      acrosian: [
-        { id: 'second_form', name: 'Second Form', kiDmg: 90, kiResistance: 34, meleeDmg: 45, meleeResistance: 34, speed: 45 },
-        { id: 'third_form', name: 'Third Form', kiDmg: 165, kiResistance: 79, meleeDmg: 105, meleeResistance: 79, speed: 165 },
-        { id: 'final_form', name: 'Final Form', kiDmg: 195, kiResistance: 113, meleeDmg: 195, meleeResistance: 113, speed: 195 },
-        { id: 'chrome_form', name: 'Chrome Form', kiDmg: 0, kiResistance: 203, meleeDmg: 300, meleeResistance: 203, speed: 120 },
-        { id: 'golden_form', name: 'Golden Form', kiDmg: 450, kiResistance: 281, meleeDmg: 375, meleeResistance: 281, speed: 375 }
-      ],
-      namekian: [
-        { id: 'potential', name: 'Potential Unleashed', kiDmg: 113, kiResistance: 113, meleeDmg: 113, meleeResistance: 113, speed: 113 },
-        { id: 'ultimate_namekian', name: 'Ultimate Namekian', kiDmg: 165, kiResistance: 165, meleeDmg: 165, meleeResistance: 165, speed: 165 },
-        { id: 'orange_namekian', name: 'Orange Namekian', special: 'orange_namekian', addAfter: { kiDmg: 38, kiResistance: 38, meleeDmg: 38, meleeResistance: 38, speed: 38 } }
-      ],
-      alien: [
-        { id: 'kaioken', name: 'Kaioken', multiplier: { kiDmg: 2.5, meleeDmg: 2.5, speed: 2.5 } },
-        { id: 'potential', name: 'Potential Unleashed', kiDmg: 113, kiResistance: 113, meleeDmg: 113, meleeResistance: 113, speed: 113 },
-        { id: 'mystic', name: 'Mystic', kiDmg: 195, kiResistance: 195, meleeDmg: 195, meleeResistance: 195, speed: 195 },
-        { id: 'fear', name: 'Fear', kiDmg: 330, kiResistance: 150, meleeDmg: 330, meleeResistance: 330, speed: 330 }
-      ],
-      android: [],
-      human: [
-        { id: 'kaioken', name: 'Kaioken', multiplier: { kiDmg: 2.5, meleeDmg: 2.5, speed: 2.5 } },
-        { id: 'kaioken_x2', name: 'Kaioken x2', multiplier: { kiDmg: 4, meleeDmg: 4, speed: 4 } },
-        { id: 'kaioken_x4', name: 'Kaioken x4', multiplier: { kiDmg: 7, meleeDmg: 7, speed: 7 } },
-        { id: 'mystic', name: 'Mystic', kiDmg: 195, kiResistance: 195, meleeDmg: 195, meleeResistance: 195, speed: 195 },
-        { id: 'mystic_kaioken', name: 'Mystic Kaioken', kiDmg: 390, kiResistance: 390, meleeDmg: 390, meleeResistance: 390, speed: 390 }
-      ],
-      jiren: [
-        { id: 'emotion', name: 'Emotion', kiDmg: 30, kiResistance: 30, meleeDmg: 30, meleeResistance: 30, speed: 30 },
-        { id: 'half_emotion', name: 'Half Emotion', kiDmg: 60, kiResistance: 60, meleeDmg: 60, meleeResistance: 60, speed: 60 },
-        { id: 'full_emotion', name: 'Full Emotion', kiDmg: 150, kiResistance: 150, meleeDmg: 150, meleeResistance: 150, speed: 150 },
-        { id: 'fear', name: 'Fear', kiDmg: 330, kiResistance: 150, meleeDmg: 330, meleeResistance: 330, speed: 330 }
-      ],
-      majin: [
-        { id: 'purification', name: 'Purification', kiDmg: 120, kiResistance: 120, meleeDmg: 120, meleeResistance: 120, speed: 120 },
-        { id: 'true_anger', name: 'True Anger', kiDmg: 338, kiResistance: 225, meleeDmg: 338, meleeResistance: 225, speed: 225 }
-      ],
-      saiyan: [
-        { id: 'ssj', name: 'SSJ', kiDmg: 75, kiResistance: 75, meleeDmg: 75, meleeResistance: 75, speed: 75 },
-        { id: 'ssj_grade2', name: 'SSJ Grade 2', kiDmg: 113, kiResistance: 113, meleeDmg: 113, meleeResistance: 113, speedMult: 1.5 },
-        { id: 'ssj2', name: 'SSJ 2', kiDmg: 150, kiResistance: 150, meleeDmg: 150, meleeResistance: 150, speed: 150 },
-        { id: 'ssj3', name: 'SSJ 3', kiDmg: 225, kiResistance: 225, meleeDmg: 225, meleeResistance: 225, speed: 225 },
-        { id: 'lssj', name: 'LSSJ', kiDmg: 300, kiResistance: 300, meleeDmg: 300, meleeResistance: 300, speed: 300 },
-        { id: 'ssjg', name: 'SSJG', special: 'ssjg', addAfter: { kiDmg: 8, kiResistance: 8, meleeDmg: 8, meleeResistance: 8, speed: 9 } }
-      ],
-      tuffle: []
-    };
-
-    let distributedPoints = {};
-    let lastPointsLevel = 0;
-
-    function calcRaceStats(race, subrace, level) {
-      const stats = {};
-      for (const s of STATS) stats[s] = 0;
-
-      if (race === 'alien' && subrace === 'worm') {
-        for (const s of STATS) stats[s] = 5;
-        return stats;
-      }
-
-      if (level === 1) {
-        return stats;
-      }
-
-      if (race === 'alien' && subrace) {
-  const alienData = RACE_BONUS.alien[subrace] || {};
-  const perLevel = alienData.perLevel || {};
-  const every = alienData.every || 0;
-  const everyBonus = every > 0 ? Math.floor(level / every) : 0;
-
-  for (const s of STATS) stats[s] = 0;
-
-  const base = alienData.base;
-  if (typeof base === 'number') {
-    for (const s of STATS) stats[s] += base;
-  } else if (base && typeof base === 'object') {
-    for (const s of STATS) stats[s] += (base[s] || 0);
-  }
-
-  for (const stat of STATS) {
-    if (!perLevel[stat]) {
-      stats[stat] += everyBonus;
-    }
-  }
-
-  for (const [stat, val] of Object.entries(perLevel)) {
-    stats[stat] += val * (level - 1);
-  }
-
-  return stats;
-}
-
-      const config = RACE_BONUS[race];
-      if (!config) return stats;
-
-      const bonus = config.every === 1 ? level : Math.floor(level / config.every);
-      for (const stat of STATS) stats[stat] += bonus;
-      return stats;
-    }
-
-    function getTotalPoints(race, level) {
-      let total = level + 1;
-      if (race === 'namekian') {
-        if (level >= 35) total += 20;
-        if (level >= 100) total += 20;
-      }
-      return total;
-    }
-
-    function getPointsBreakdown(race, level) {
-      const base = level + 1;
-      let level35 = 0, level100 = 0;
-      if (race === 'namekian') {
-        if (level >= 35) level35 = 20;
-        if (level >= 100) level100 = 20;
-      }
-      return { base, level35, level100, total: base + level35 + level100 };
-    }
-
-    function getDefaultDistribution(level) {
-      const dist = {};
-      for (const s of STATS) dist[s] = 0;
-      return dist;
-    }
-
-    function buildPointsUI(race, level) {
-      const total = getTotalPoints(race, level);
-      const breakdown = getPointsBreakdown(race, level);
-      const breakdownKey = race + '-' + level;
-      if (lastPointsLevel !== breakdownKey) {
-        lastPointsLevel = breakdownKey;
-        distributedPoints = getDefaultDistribution(level);
-      }
-      const current = Object.values(distributedPoints).reduce((a, b) => a + b, 0);
-      if (current !== total) {
-        distributedPoints = getDefaultDistribution(level);
-      }
-      const bdEl = document.getElementById('points-breakdown');
-      const parts = [t('basePoints', {n: breakdown.base})];
-      if (breakdown.level35) parts.push(t('bonus35'));
-      if (breakdown.level100) parts.push(t('bonus100'));
-      bdEl.innerHTML = '<span><strong>' + t('pointsOrigin') + '</strong></span>' + parts.map(p => '<span>' + p + '</span>').join(' · ');
-      const container = document.getElementById('points-distribution');
-      container.innerHTML = '';
-      for (const stat of STATS) {
-        const row = document.createElement('div');
-        row.className = 'stat-input-row';
-        const lbl = document.createElement('label');
-        lbl.textContent = t('stat_' + stat);
-        const inp = document.createElement('input');
-        inp.type = 'number';
-        inp.min = 0;
-        inp.max = total;
-        inp.value = distributedPoints[stat] || 0;
-        inp.dataset.stat = stat;
-        const btnMinus = document.createElement('button');
-        btnMinus.type = 'button';
-        btnMinus.className = 'btn';
-        btnMinus.textContent = '−';
-        btnMinus.dataset.stat = stat;
-        const btnPlus = document.createElement('button');
-        btnPlus.type = 'button';
-        btnPlus.className = 'btn';
-        btnPlus.textContent = '+';
-        btnPlus.dataset.stat = stat;
-        const updateBtns = () => {
-          const val = parseInt(inp.value, 10) || 0;
-          const used = STATS.reduce((s, k) => s + (k === stat ? val : (distributedPoints[k] || 0)), 0);
-          btnMinus.disabled = val <= 0;
-          btnPlus.disabled = used >= total;
-        };
-        const sync = () => {
-          const sum = STATS.reduce((s, k) => s + (distributedPoints[k] || 0), 0);
-          document.getElementById('points-remaining').textContent = t('pointsRemaining', {n: Math.max(0, total - sum)});
-          document.getElementById('points-remaining').classList.toggle('warning', sum > total);
-          update();
-        };
-        inp.addEventListener('input', () => {
-          let v = parseInt(inp.value, 10) || 0;
-          v = Math.max(0, Math.min(total, v));
-          inp.value = v;
-          distributedPoints[stat] = v;
-          updateBtns();
-          sync();
-        });
-        btnMinus.addEventListener('click', () => {
-          const v = Math.max(0, (distributedPoints[stat] || 0) - 1);
-          distributedPoints[stat] = v;
-          inp.value = v;
-          updateBtns();
-          sync();
-        });
-        btnPlus.addEventListener('click', () => {
-          const used = STATS.reduce((s, k) => s + (distributedPoints[k] || 0), 0);
-          if (used >= total) return;
-          const v = (distributedPoints[stat] || 0) + 1;
-          distributedPoints[stat] = v;
-          inp.value = v;
-          updateBtns();
-          sync();
-        });
-        updateBtns();
-        row.appendChild(lbl);
-        row.appendChild(btnMinus);
-        row.appendChild(inp);
-        row.appendChild(btnPlus);
-        const finalSpan = document.createElement('span');
-        finalSpan.className = 'stat-value';
-        finalSpan.id = 'final-' + stat;
-        finalSpan.textContent = '0';
-        finalSpan.style.minWidth = '3ch';
-        finalSpan.style.textAlign = 'right';
-        row.appendChild(finalSpan);
-        container.appendChild(row);
-      }
-      const sum = STATS.reduce((s, k) => s + (distributedPoints[k] || 0), 0);
-      document.getElementById('points-remaining').textContent = t('pointsRemaining', {n: Math.max(0, total - sum)});
-      document.getElementById('points-remaining').classList.toggle('warning', sum > total);
-    }
-
-    function getStatsFromDistribution(race, level) {
-      if (!distributedPoints) return null;
-      return { ...distributedPoints };
-    }
-
-    function applyTransform(stats, race, transformId) {
-      let list;
-
-if (race === 'tuffle') {
-  list = getTuffleTransforms();
-} else {
-  list = TRANSFORMS[race] || [];
-}
-
-const t = list.find(x => x.id === transformId);
-
-
-  if (!t) return stats;
-
-  const out = { ...stats };
-
-  if (t.special === 'orange_namekian' || t.special === 'ssjg') {
-    const statsToDouble = ['kiDmg', 'kiResistance', 'meleeDmg', 'meleeResistance'];
-
-    for (const [stat, val] of Object.entries(t.addAfter || {})) {
-      out[stat] = (out[stat] || stats[stat]) + val;
-    }
-
-    for (const s of statsToDouble) {
-      out[s] = (out[s] || stats[s]) * 2;
-    }
-
-    return out;
-  }
-
-  if (t.multiplier) {
-    for (const [stat, mult] of Object.entries(t.multiplier)) {
-      out[stat] = Math.round(stats[stat] * mult);
-    }
-  }
-
-  for (const stat of ['kiDmg', 'kiResistance', 'meleeDmg', 'meleeResistance', 'speed']) {
-    if (t[stat] != null) out[stat] += t[stat];
-    if (t.speedMult != null && stat === 'speed') {
-      out[stat] = Math.round(stats[stat] * t.speedMult);
-    }
-  }
-
-  return out;
-}
-
-
-    function roundStats(stats) {
-     const out = {};
-     for (const [k, v] of Object.entries(stats)) {
-      out[k] = Math.floor(v);
-    }
-    return out;
-    }
-
-    function getTuffleTransforms() {
-  const forbidden = [
-    'ssjg',
-    'orange_namekian',
-    'golden_form',
-    'purification',
-    'true_anger'
-  ];
-
-  const unique = {};
-
-  for (const raceKey in TRANSFORMS) {
-    for (const t of TRANSFORMS[raceKey]) {
-
-      if (forbidden.includes(t.id)) continue;
-
-      if (!unique[t.id]) {
-        unique[t.id] = t;
-      }
-    }
-  }
-
-  return Object.values(unique);
-}
-
-
-    function update() {
-      const race = document.getElementById('race').value;
-      const subrace = document.getElementById('subrace').value;
-      const level = parseInt(document.getElementById('level').value, 10) || 1;
-      const transformId = document.getElementById('transform').value;
-      const bestAccessories = document.getElementById('bestAccessories')?.checked;
-      const burningFighter = document.getElementById('burningFighter')?.checked;
-
-
-      document.getElementById('subrace-card').classList.toggle('hidden', race !== 'alien');
-      document.getElementById('level-num').value = level;
-
-      if (lastPointsLevel !== race + '-' + level) buildPointsUI(race, level);
-      let transforms;
-
-if (race === 'tuffle') {
-  transforms = getTuffleTransforms();
-} else {
-  transforms = TRANSFORMS[race] || [];
-}
-
-
-const transformSelect = document.getElementById("transform");
-const transformCard = document.getElementById("transform-card");
-
-const currentValue = transformSelect.value;
-
-transformSelect.innerHTML = '<option value="none">' + t('transformNone') + '</option>';
-
-if (race === 'alien' && !subrace) {
-  transformCard.classList.add('hidden');
-} else {
-  transformCard.classList.remove('hidden');
-
-  for (const t of transforms) {
-    const option = document.createElement("option");
-    option.value = t.id;
-    option.textContent = t.name;
-    transformSelect.appendChild(option);
-  }
-}
-
-if (transforms.some(t => t.id === currentValue)) {
-  transformSelect.value = currentValue;
-} else {
-  transformSelect.value = "none";
-}
-
-      const raceBase = calcRaceStats(race, race === 'alien' ? subrace : null, level);
-      let extraPoints = getStatsFromDistribution(race, level);
-      if (!extraPoints) {
-        const fallback = getDefaultDistribution(level);
-        distributedPoints = { ...fallback };
-        extraPoints = { ...fallback };
-      }
-      let stats = {};
-      for (const s of STATS) {
-        stats[s] = raceBase[s] + (extraPoints[s] || 0);
-      }
-
-      if (bestAccessories) {
-       stats.meleeDmg += 60;
-       stats.kiDmg += 10;
-      }
-
-      if (transformId && transformId !== 'none') {
-        const beforeTransform = { ...stats };
-        stats = applyTransform(stats, race, transformId);
-
-     if (burningFighter) {
-      for (const s of STATS) {
-       const bonus = stats[s] - beforeTransform[s];
-       stats[s] += bonus * 0.10;
-    }
-  }
-}
-
-      stats = roundStats(stats);
-
-      const statClasses = { kiMax: 'ki', kiDmg: 'ki', kiResistance: 'ki', meleeDmg: 'melee', meleeResistance: 'melee' };
-      for (const stat of STATS) {
-        const el = document.getElementById('final-' + stat);
-        if (el) {
-          el.textContent = stats[stat];
-          el.className = 'stat-value ' + (statClasses[stat] || '');
-        }
-      }
-    }
-
-
-    document.getElementById('race').addEventListener('change', () => {
-      document.getElementById('subrace').value = '';
-      lastPointsLevel = '';
-      update();
-    });
-    document.getElementById('subrace').addEventListener('change', update);
-    document.getElementById('level').addEventListener('input', (e) => {
-      const v = parseInt(e.target.value, 10);
-      document.getElementById('level-num').value = v;
-      lastPointsLevel = '';
-      update();
-    });
-    document.getElementById('level-num').addEventListener('input', (e) => {
-      let v = parseInt(e.target.value, 10) || 1;
-      v = Math.max(1, Math.min(305, v));
-      document.getElementById('level').value = v;
-      e.target.value = v;
-      lastPointsLevel = '';
-      update();
-    });
-    document.getElementById('transform').addEventListener('change', update);
-    document.getElementById('bestAccessories').addEventListener('change', update);
-    document.getElementById('burningFighter').addEventListener('change', update);
-
-    applyLanguage();
-  </script>
-
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
