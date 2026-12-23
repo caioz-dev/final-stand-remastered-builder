@@ -149,7 +149,10 @@
   function toggleLang() {
     currentLang = currentLang === 'pt' ? 'en' : 'pt';
     localStorage.setItem('lang', currentLang);
-    lastPointsLevel = '';
+    const race = document.getElementById('race').value;
+    const level = parseInt(document.getElementById('level').value, 10) || 1;
+    lastPointsLevel = race + '-' + level;
+    buildPointsUI(race, level, true);
     applyLanguage();
   }
 
@@ -172,17 +175,19 @@
     el.classList.toggle('warning', sum > total);
   }
 
-  function buildPointsUI(race, level) {
+  function buildPointsUI(race, level, preservePoints) {
     const total = getTotalPoints(race, level);
     const breakdown = getPointsBreakdown(race, level);
     const breakdownKey = race + '-' + level;
-    if (lastPointsLevel !== breakdownKey) {
-      lastPointsLevel = breakdownKey;
-      distributedPoints = getDefaultDistribution(level);
-    }
-    const current = Object.values(distributedPoints).reduce((a, b) => a + b, 0);
-    if (current !== total) {
-      distributedPoints = getDefaultDistribution(level);
+    if (!preservePoints) {
+      if (lastPointsLevel !== breakdownKey) {
+        lastPointsLevel = breakdownKey;
+        distributedPoints = getDefaultDistribution(level);
+      }
+      const current = Object.values(distributedPoints).reduce((a, b) => a + b, 0);
+      if (current !== total) {
+        distributedPoints = getDefaultDistribution(level);
+      }
     }
     const bdEl = document.getElementById('points-breakdown');
     const parts = [t('basePoints', {n: breakdown.base})];
