@@ -17,6 +17,7 @@
       pointsCardTitle: '3. Distribua seus pontos',
       pointsInfo: 'Todos os status começam em <strong>0</strong>. No level 1 você tem <strong>2 pontos extras</strong> (level + 1). Escolha onde colocar cada ponto:',
       pointsRemaining: 'Pontos restantes: {n}',
+      pointsExcess: 'Pontos excedidos: {n}',
       pointsOrigin: 'Origem dos pontos:',
       basePoints: 'Base (level + 1): {n}',
       bonus35: 'Bônus Level 35 (Namekian): +20',
@@ -60,6 +61,7 @@
       pointsCardTitle: '3. Distribute your points',
       pointsInfo: 'All stats start at <strong>0</strong>. At level 1 you have <strong>2 extra points</strong> (level + 1). Choose where to place each point:',
       pointsRemaining: 'Points remaining: {n}',
+      pointsExcess: 'Points over limit: {n}',
       pointsOrigin: 'Points origin:',
       basePoints: 'Base (level + 1): {n}',
       bonus35: 'Level 35 Bonus (Namekian): +20',
@@ -138,6 +140,7 @@
         el.textContent = val;
       }
     });
+    document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
     const btn = document.getElementById('langToggle');
     if (btn) btn.textContent = currentLang === 'pt' ? 'EN' : 'PT';
     update();
@@ -163,7 +166,9 @@
   function updatePointsRemaining(total) {
     const sum = STATS.reduce((s, k) => s + (distributedPoints[k] || 0), 0);
     const el = document.getElementById('points-remaining');
-    el.textContent = t('pointsRemaining', {n: Math.max(0, total - sum)});
+    el.textContent = sum > total
+      ? t('pointsExcess', {n: sum - total})
+      : t('pointsRemaining', {n: total - sum});
     el.classList.toggle('warning', sum > total);
   }
 
@@ -363,7 +368,8 @@
     noneOption.textContent = t('transformNone');
     transformSelect.appendChild(noneOption);
 
-    if (race === 'alien' && !subrace) {
+    const showTransformCard = !!race && race !== 'android' && race !== 'tuffle' && !(race === 'alien' && !subrace);
+    if (!showTransformCard) {
       hideCard(transformCard);
     } else {
       revealCard(transformCard);
@@ -375,7 +381,7 @@
       }
     }
 
-    if (transforms.some(tr => tr.id === currentValue)) {
+    if (showTransformCard && transforms.some(tr => tr.id === currentValue)) {
       transformSelect.value = currentValue;
     } else {
       transformSelect.value = 'none';
