@@ -453,7 +453,7 @@
 html { scroll-behavior: smooth; }
 body { font-family: var(--body); line-height: 1.45; background-attachment: fixed; }
 button, input, select { font-family: var(--body) !important; }
-#aura { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.aura { position: fixed; top: 0; height: 100%; z-index: 0; pointer-events: none; }
 .dragon-balls-bg { z-index: 1; }
 
 /* Peças com aro de metal: o elemento é o aro, o ::before é o miolo */
@@ -652,7 +652,7 @@ label.capsule-option input:checked::after { transform: translateX(26px); backgro
 }
 
 :focus-visible { outline-offset: -4px !important; }
-@media (max-width: 760px) { #aura { display: none; } .stats-window { margin: .5rem .35rem 1.25rem; --c: 24px; padding: 7px; } .stats-window::before { inset: 3px; } .stats-window::after { inset: 6px; } }
+@media (max-width: 760px) { .aura { display: none; } .stats-window { margin: .5rem .35rem 1.25rem; --c: 24px; padding: 7px; } .stats-window::before { inset: 3px; } .stats-window::after { inset: 6px; } }
 @media (max-width: 480px) {
   .container { padding: 1.1rem .55rem .6rem; }
   .stats-header { gap: .6rem; padding: .7rem .6rem .65rem 1.3rem; }

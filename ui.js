@@ -80,21 +80,18 @@
   for (let i = 0; i < 12; i++) meter.appendChild(document.createElement('i'));
 
   /* ---------- Aura verde nas laterais da janela (WebGL2) ---------- */
-  const canvas = $('aura');
-  const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
-  const U = {};
   const FRAG = `#version 300 es
   precision highp float;
-  uniform vec2 uSize; uniform float uHalf, uTime, uHeat, uBurst, uPx;
+  uniform vec2 uSize; uniform float uRoom, uSide, uTime, uHeat, uBurst, uPx;
   out vec4 o;
   float h(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
   float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
     return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
   void main(){
     vec2 p = gl_FragCoord.xy/uPx;
-    float side = p.x > uSize.x*.5 ? 1. : -1.;
-    float d = abs(p.x - uSize.x*.5) - uHalf;          // distância até a borda da janela
-    float room = uSize.x*.5 - uHalf;
+    float side = uSide;
+    float d = side > 0. ? p.x : uSize.x - p.x;         // distância até a borda da janela
+    float room = uRoom;
     float t = uTime*(1. + uHeat*.8 + uBurst);
     float y = (p.y - d*1.9)/100.;                      // línguas inclinadas para cima
     float a = n(vec2(y*1.15 - t*1.1, side*7. + d*.004));
@@ -109,9 +106,17 @@
     vec3 g = vec3(0.,.902,.463);
     float al = max(glow, outer*.2 + mid*.2 + core*.26 + rim*.55);
     vec3 c = mix(g, vec3(.75,1.,.87), core*.45 + rim*.25);
-    o = vec4(c*al, al)*smoothstep(-1.,0.,d);
+    o = vec4(c*al, al)*(1.-smoothstep(uSize.x*.7, uSize.x, d));
   }`;
-  function initGL() {
+  // Uma faixa de cada lado: atrás da janela a aura não aparece, então não é desenhada
+  const auras = [...document.querySelectorAll('.aura')].map((canvas, i) => {
+    const aura = { canvas, side: i ? 1 : -1, gl: canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false }), u: {}, ok: false };
+    aura.ok = initGL(aura);
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); aura.ok = false; });
+    canvas.addEventListener('webglcontextrestored', () => { aura.ok = initGL(aura); resize(); });
+    return aura;
+  });
+  function initGL({ gl, u, side }) {
     if (!gl) return false;
     const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x; };
     const prog = gl.createProgram();
@@ -120,12 +125,10 @@
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(prog)); return false; }
     gl.useProgram(prog);
-    ['uSize', 'uHalf', 'uTime', 'uHeat', 'uBurst', 'uPx'].forEach(k => { U[k] = gl.getUniformLocation(prog, k); });
+    ['uSize', 'uRoom', 'uSide', 'uTime', 'uHeat', 'uBurst', 'uPx'].forEach(k => { u[k] = gl.getUniformLocation(prog, k); });
+    gl.uniform1f(u.uSide, side);
     return true;
   }
-  let glOk = initGL();
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); glOk = false; });
-  canvas.addEventListener('webglcontextrestored', () => { glOk = initGL(); resize(); });
 
   let motion = true;
   try { motion = localStorage.getItem('fsAnim') !== 'off'; } catch (e) { /* sem armazenamento */ }
@@ -133,31 +136,44 @@
 
   function resize() {
     shown = innerWidth > 760;
-    if (!glOk || !shown) return;
-    const dpr = Math.min(devicePixelRatio || 1, 1.5), w = root.clientWidth, hgt = innerHeight;
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(hgt * dpr);
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.uniform2f(U.uSize, w, hgt);
-    gl.uniform1f(U.uHalf, document.querySelector('.stats-window').offsetWidth / 2);
-    gl.uniform1f(U.uPx, dpr);
+    if (!shown) return;
+    const scale = Math.min(devicePixelRatio || 1, 1.5) * .75, h = innerHeight;
+    const win = document.querySelector('.stats-window').getBoundingClientRect();
+    const room = win.left, w = Math.ceil(Math.min(room, 340));
+    auras.forEach(({ canvas, gl, u, side, ok }) => {
+      if (!ok || w < 1) return;
+      canvas.style.width = w + 'px';
+      canvas.style.left = (side > 0 ? win.right : win.left - w) + 'px';
+      canvas.width = Math.round(w * scale);
+      canvas.height = Math.round(h * scale);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(u.uSize, w, h);
+      gl.uniform1f(u.uRoom, room);
+      gl.uniform1f(u.uPx, scale);
+    });
+    last = 0;
     wake();
   }
   function tick(now) {
     frame = 0;
-    if (!glOk || !shown) return;
-    const dt = Math.min((now - last) / 1000 || .016, .033);
+    if (!shown) return;
+    if (motion && !document.hidden) wake();
+    const gap = now - last;
+    if (motion && gap < 31) return;      // 30 quadros por segundo bastam para a aura
     last = now;
+    const dt = Math.min(gap / 1000, .05);
     if (motion) {
       time += dt;
       heat += (heatTo - heat) * Math.min(1, dt * 4);
       burst *= Math.exp(-dt * 2.6);
     } else { heat = heatTo; burst = 0; }
-    gl.uniform1f(U.uTime, time);
-    gl.uniform1f(U.uHeat, heat);
-    gl.uniform1f(U.uBurst, burst);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (motion && !document.hidden) wake();
+    auras.forEach(({ gl, u, ok }) => {
+      if (!ok) return;
+      gl.uniform1f(u.uTime, time);
+      gl.uniform1f(u.uHeat, heat);
+      gl.uniform1f(u.uBurst, burst);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    });
   }
   function wake() { if (!frame) frame = requestAnimationFrame(tick); }
 
