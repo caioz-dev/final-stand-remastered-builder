@@ -12,7 +12,7 @@ de atributos em tempo real.
 
 ## 📋 Funcionalidades
 
-- 9 raças, com 6 subraças para Alien, cada uma com seus bônus
+- 10 raças, com 6 subraças para Alien, cada uma com seus bônus
 - Distribuição de pontos com validação em tempo real
 - Transformações, acessórios e cápsulas somados ao resultado
 - Resumo que mostra de onde vem cada status final

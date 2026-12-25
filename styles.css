@@ -553,6 +553,8 @@ select, input[type="number"] { border-radius: 0; background: #05140c; border-col
 .ui label[for="race"], .ui #race, .ui label[for="subrace"], .ui #subrace,
 .ui label[for="transform"], .ui #transform { display: none; }
 .picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+#race-picker { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 640px) { #race-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .chip { position: relative; display: block; margin: 0; cursor: pointer; }
 .chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .chip span {

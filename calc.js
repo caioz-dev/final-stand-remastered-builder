@@ -14,6 +14,7 @@
     acrosian: { every: 2, stats: 'all' },
     namekian: { every: 2, stats: 'all' },
     android: { every: 1, stats: 'all' },
+    bio_android: { every: 3, stats: 'all' },
     human: { every: 2, stats: 'all' },
     jiren: { every: 2, stats: 'all' },
     majin: { every: 2, stats: 'all' },
@@ -49,6 +50,12 @@
       { id: 'fear', name: 'Fear', kiDmg: 330, kiResistance: 150, meleeDmg: 330, meleeResistance: 330, speed: 330 }
     ],
     android: [],
+    // As formas se acumulam no jogo (+75, +150 e +75): cada valor já inclui as anteriores
+    bio_android: [
+      { id: 'imperfect_form', name: 'Imperfect Form', kiDmg: 75, kiResistance: 75, meleeDmg: 75, meleeResistance: 75, speed: 75 },
+      { id: 'semi_perfect_form', name: 'Semi-Perfect Form', kiDmg: 225, kiResistance: 225, meleeDmg: 225, meleeResistance: 225, speed: 225 },
+      { id: 'perfect_form', name: 'Perfect Form', kiDmg: 300, kiResistance: 300, meleeDmg: 300, meleeResistance: 300, speed: 300 }
+    ],
     human: [
       { id: 'kaioken', name: 'Kaioken', multiplier: { kiDmg: 2.5, meleeDmg: 2.5, speed: 2.5 } },
       { id: 'kaioken_x2', name: 'Kaioken x2', multiplier: { kiDmg: 4, meleeDmg: 4, speed: 4 } },
@@ -151,7 +158,10 @@
       'orange_namekian',
       'golden_form',
       'purification',
-      'true_anger'
+      'true_anger',
+      'imperfect_form',
+      'semi_perfect_form',
+      'perfect_form'
     ];
 
     const unique = {};
