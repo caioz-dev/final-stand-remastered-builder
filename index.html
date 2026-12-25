@@ -21,10 +21,11 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff8c00'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23ffa500'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffb347'/%3E%3Cpolygon points='16,9 17.5,13 21.5,13 18.5,15.5 19.5,19.5 16,17 12.5,19.5 13.5,15.5 10.5,13 14.5,13' fill='%23cc0000'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23fff' fill-opacity='.4'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Russo+One&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <canvas id="aura" aria-hidden="true"></canvas>
   <div class="dragon-balls-bg" aria-hidden="true">
     <div class="db db1"><div class="star" style="transform: translate(-50%, -50%);"></div></div>
     <div class="db db2"><div class="star" style="transform: translate(-50%, -50%) rotate(0deg) translateY(-14px) rotate(0deg);"></div><div class="star" style="transform: translate(-50%, -50%) rotate(180deg) translateY(-14px) rotate(-180deg);"></div></div>
@@ -34,10 +35,15 @@
     <div class="db db6"><div class="star" style="transform: translate(-50%, -50%) rotate(-90deg) translateY(-14px) rotate(90deg);"></div><div class="star" style="transform: translate(-50%, -50%) rotate(-30deg) translateY(-14px) rotate(30deg);"></div><div class="star" style="transform: translate(-50%, -50%) rotate(30deg) translateY(-14px) rotate(-30deg);"></div><div class="star" style="transform: translate(-50%, -50%) rotate(90deg) translateY(-14px) rotate(-90deg);"></div><div class="star" style="transform: translate(-50%, -50%) rotate(150deg) translateY(-14px) rotate(-150deg);"></div><div class="star" style="transform: translate(-50%, -50%) rotate(210deg) translateY(-14px) rotate(-210deg);"></div></div>
     <div class="db db7"><div class="star" style="transform: translate(-50%, -50%) rotate(-90deg) translateY(-14px) rotate(90deg);"></div><div class="star" style="transform: translate(-50%, -50%) rotate(-38.57deg) translateY(-14px) rotate(38.57deg);"></div><div class="star" style="transform: translate(-50%, -50%) rotate(12.86deg) translateY(-14px) rotate(-12.86deg);"></div><div class="star" style="transform: translate(-50%, -50%) rotate(64.29deg) translateY(-14px) rotate(-64.29deg);"></div><div class="star" style="transform: translate(-50%, -50%) rotate(115.71deg) translateY(-14px) rotate(-115.71deg);"></div><div class="star" style="transform: translate(-50%, -50%) rotate(167.14deg) translateY(-14px) rotate(-167.14deg);"></div><div class="star" style="transform: translate(-50%, -50%) rotate(218.57deg) translateY(-14px) rotate(-218.57deg);"></div></div>
   </div>
+  <nav class="steps" id="steps"></nav>
   <div class="stats-window">
     <div class="stats-header">
       <span class="title">Stats</span>
-      <button id="langToggle" type="button" class="lang-btn">EN</button>
+      <div class="meter" id="meter" aria-hidden="true"></div>
+      <div class="header-tools">
+        <button id="motionToggle" type="button" class="lang-btn"></button>
+        <button id="langToggle" type="button" class="lang-btn">EN</button>
+      </div>
     </div>
     <main class="container">
       <header>
@@ -45,7 +51,8 @@
         <p class="subtitle" data-i18n="subtitle">Calculadora de Status</p>
       </header>
       <div class="card">
-        <p class="card-title" data-i18n="card1Title">1. Raça</p>
+        <p class="card-title" id="card1Title" data-i18n="card1Title">1. Raça</p>
+        <div class="picker" id="race-picker"></div>
         <label for="race" data-i18n="raceLabel">Escolha sua raça</label>
         <select id="race">
           <option value="" data-i18n="selectDefault">-- Selecione --</option>
@@ -62,7 +69,8 @@
       </div>
 
       <div class="card step hidden" id="subrace-card">
-        <p class="card-title" data-i18n="subraceCardTitle">1.1 Subraça (Alien)</p>
+        <p class="card-title" id="subraceCardTitle" data-i18n="subraceCardTitle">1.1 Subraça (Alien)</p>
+        <div class="picker" id="subrace-picker"></div>
         <label for="subrace" data-i18n="subraceLabel">Escolha a subraça alien</label>
         <select id="subrace">
           <option value="" data-i18n="selectDefault">-- Selecione --</option>
@@ -80,7 +88,7 @@
         <label for="level">Level (1 - 320)</label>
         <div class="level-range">
           <input type="range" id="level" min="1" max="320" value="1">
-          <input type="number" id="level-num" min="1" max="320" value="1" style="width: 4.5rem;" aria-label="Level (1 - 320)">
+          <input type="number" id="level-num" min="1" max="320" value="1" aria-label="Level (1 - 320)">
         </div>
       </div>
 
@@ -93,7 +101,8 @@
       </div>
 
       <div class="card step hidden" id="transform-card">
-        <p class="card-title" data-i18n="transformCardTitle">4. Transformação</p>
+        <p class="card-title" id="transformCardTitle" data-i18n="transformCardTitle">4. Transformação</p>
+        <div class="picker" id="transform-picker"></div>
         <label for="transform" data-i18n="transformLabel">Escolha sua transformação</label>
         <select id="transform">
           <option value="none" data-i18n="transformNone">Nenhuma</option>
@@ -140,5 +149,6 @@
 
   <script src="calc.js"></script>
   <script src="app.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>
