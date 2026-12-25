@@ -8,24 +8,32 @@ de atributos em tempo real.
 
 [🚀 Acessar o site](https://final-stand-remastered-builder.vercel.app)
 
+![Painel do Final Stand: Remastered Builder](og-image.png)
+
 ## 📋 Funcionalidades
 
-- Sistema de raças com bônus de atributos distintos
+- 9 raças, com 6 subraças para Alien, cada uma com seus bônus
 - Distribuição de pontos com validação em tempo real
-- Transformações com multiplicadores de status
-- Interface interativa e responsiva
+- Transformações, acessórios e cápsulas somados ao resultado
+- Resumo que mostra de onde vem cada status final
+- Português e inglês
+- Aura animada que cresce conforme a build, com botão para pausar
+- Funciona no celular e no computador
 - Deploy automático via Vercel
 
 ## 🛠️ Tecnologias
 
 - HTML5
 - CSS3
-- JavaScript
+- JavaScript puro, sem bibliotecas
+- WebGL2 (aura)
 - Vercel (hospedagem)
 
-## 🔗 Acesse o projeto
+## 📁 Arquivos
 
-[🚀 Clique aqui para acessar](https://final-stand-remastered-builder.vercel.app)
+- `calc.js`: regras e cálculos
+- `app.js`: formulário, idiomas e resumo
+- `ui.js`: botões, menu de etapas, barras e aura
 
 ## 👤 Autor
 
