@@ -373,7 +373,7 @@
     noneOption.textContent = t('transformNone');
     transformSelect.appendChild(noneOption);
 
-    const showTransformCard = !!race && race !== 'android' && race !== 'tuffle' && !(race === 'alien' && !subrace);
+    const showTransformCard = !!race && race !== 'android' && !(race === 'alien' && !subrace);
     if (!showTransformCard) {
       hideCard(transformCard);
     } else {

@@ -158,10 +158,7 @@
       'orange_namekian',
       'golden_form',
       'purification',
-      'true_anger',
-      'imperfect_form',
-      'semi_perfect_form',
-      'perfect_form'
+      'true_anger'
     ];
 
     const unique = {};
