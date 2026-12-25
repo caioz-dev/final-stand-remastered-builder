@@ -6,7 +6,7 @@ de atributos em tempo real.
 
 ## 🌐 Site (produção)
 
-[🚀 Acessar o site](https://final-stand-remastered-builder-781y4l.freebuff.site)
+[🚀 Acessar o site](https://final-stand-remastered-builder.vercel.app)
 
 ## 📋 Funcionalidades
 
@@ -14,18 +14,18 @@ de atributos em tempo real.
 - Distribuição de pontos com validação em tempo real
 - Transformações com multiplicadores de status
 - Interface interativa e responsiva
-- Deploy automático via GitHub Actions
+- Deploy automático via Vercel
 
 ## 🛠️ Tecnologias
 
 - HTML5
 - CSS3
 - JavaScript
-- GitHub Actions (CI/CD)
+- Vercel (hospedagem)
 
 ## 🔗 Acesse o projeto
 
-[🚀 Clique aqui para acessar](https://final-stand-remastered-builder-781y4l.freebuff.site)
+[🚀 Clique aqui para acessar](https://final-stand-remastered-builder.vercel.app)
 
 ## 👤 Autor
 
